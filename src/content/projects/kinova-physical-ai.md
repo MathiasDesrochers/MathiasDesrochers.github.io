@@ -6,7 +6,7 @@ period: May – Aug 2026
 category: industry
 role: R&D Engineering Intern, Physical AI
 team: Kinova R&D
-award: "**Final demo to the CEO**, presented at the company **town hall**"
+award: "**Final demo to the CEO**, who also presented my **Gen3 Lite** work at the company **town hall**"
 award_icon: star
 tags: [LeRobot, ACT, VLA, JEPA, HIL-SERL, teleoperation, Kinova Gen3, Gen3 Lite, bimanual, PCB]
 featured: true
@@ -21,7 +21,7 @@ image_alt: VIMO, two Kinova Gen3 arms on a torso with a head camera, over a blue
 image_pos: "50% 30%"
 image_ratio: "4 / 3"
 # His account of 2026-12-18 (vault: Web Projects §Kinova). The partner of part 2 is never named.
-highlight: "My final demo was for **Kinova's CEO**: VIMO's two arms picking and placing cubes in an endless loop, driven by a fine-tuned VLA. The CEO then presented my work at the **company town hall**."
+highlight: "My final demo was for **Kinova's CEO**: VIMO's two arms picking and placing cubes in an endless loop, driven by a fine-tuned VLA. The CEO also presented my **Gen3 Lite** work, the teleop controller and its policies, at the **company town hall**."
 parts:
   - title: "Gen3 Lite: a custom controller, data and policies"
     points:
