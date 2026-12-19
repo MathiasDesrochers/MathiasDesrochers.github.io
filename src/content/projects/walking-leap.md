@@ -7,7 +7,7 @@ category: course
 role: Real hand, world models, deployment
 team: with Brik Meza · COMP 765, McGill
 tags: [reinforcement learning, PPO, world models, sim-to-real, LEAP Hand, MuJoCo]
-status: ongoing
+status: done
 featured: true
 facts:
   - "PPO walkers trained in simulation, run on the real hand"
@@ -17,7 +17,6 @@ order: 10
 url: https://walking-leap.github.io
 image: /images/projects/walking-leap.jpg
 image_alt: The LEAP hand model used for Walking Leap
-wip: true
 ---
 
 <!-- No page on the site: the card opens `url`. Kept for reference. -->
