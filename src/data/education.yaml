@@ -1,7 +1,7 @@
 # Degrees and schools. `expected: true` = still in progress.
 mcgill:
   degree: MSc Computer Science (thesis), Robotics & AI
-  school: McGill University
+  school: McGill University / Mila
   school_url: https://www.mcgill.ca/
   start: 2026-09-01
   end: 2028-08-31

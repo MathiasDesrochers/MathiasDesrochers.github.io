@@ -94,12 +94,12 @@ body {
 :root, [data-theme='dark'] {
   --line-dim: #5a7c80; --line-on: #e6f4f3;
   --k-white: #ffffff; --k-cyan: #3fe0ff; --k-green: #4ade80; --k-pink: #ff7ab8; --k-gold: #ffcf3d; --k-orange: #ff9838;
-  --k-mcgill: #ff3d4d; --k-canada: #ff2f3f; --k-concordia: #c92a48; --k-purple: #b98bff; --k-kinova: #3f9dff;
+  --k-mcgill: #ff3d4d; --k-canada: #ff2f3f; --k-concordia: #c92a48; --k-purple: #b98bff; --k-kinova: #3f9dff; --k-mila: #c27dd9;
 }
 [data-theme='light'] {
   --line-dim: #93aeb1; --line-on: #12363c;
   --k-white: #05272d; --k-cyan: #0e7490; --k-green: #15803d; --k-pink: #be185d; --k-gold: #a16207; --k-orange: #c2410c;
-  --k-mcgill: #c8102e; --k-canada: #d80621; --k-concordia: #912338; --k-purple: #6d28d9; --k-kinova: #1d4ed8;
+  --k-mcgill: #c8102e; --k-canada: #d80621; --k-concordia: #912338; --k-purple: #6d28d9; --k-kinova: #1d4ed8; --k-mila: #662e7d;
 }
 
 /* Konami code. Go beyond. */
@@ -251,7 +251,7 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--surface
 .rot-line.on .w.key { color: var(--k-white); }
 .rot-line.on .w.c-cyan { color: var(--k-cyan); } .rot-line.on .w.c-gold { color: var(--k-gold); } .rot-line.on .w.c-orange { color: var(--k-orange); }
 .rot-line.on .w.c-mcgill { color: var(--k-mcgill); } .rot-line.on .w.c-canada { color: var(--k-canada); } .rot-line.on .w.c-concordia { color: var(--k-concordia); }
-.rot-line.on .w.c-purple { color: var(--k-purple); } .rot-line.on .w.c-kinova { color: var(--k-kinova); }
+.rot-line.on .w.c-purple { color: var(--k-purple); } .rot-line.on .w.c-kinova { color: var(--k-kinova); } .rot-line.on .w.c-mila { color: var(--k-mila); }
 .rot-line.on .w.c-green { color: var(--k-green); } .rot-line.on .w.c-pink { color: var(--k-pink); }
 :root:not([data-theme='light']) .rot-line.on .w.key { text-shadow: 0 0 18px color-mix(in srgb, currentColor 55%, transparent), 0 0 2px color-mix(in srgb, currentColor 40%, transparent); }
 [data-theme='light'] .rot-line.on .w.key { text-shadow: 0 0 16px color-mix(in srgb, currentColor 22%, transparent); }

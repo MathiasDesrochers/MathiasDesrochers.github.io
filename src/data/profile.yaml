@@ -3,9 +3,9 @@
 me:
   name: Mathias Desrochers
   short_name: Mathias
-  role: MSc Robotics & AI · McGill University
+  role: MSc Robotics & AI · McGill / Mila
   headline: Physical AI for dexterous manipulation and tactile grasping
-  status: MSc researcher · Mobile Robotics Lab, McGill
+  status: MSc researcher · Mobile Robotics Lab, McGill / Mila
   location: Montréal, Québec
   coords: "45.50°N 73.57°W"
   email: mathias.desrochers1@gmail.com
@@ -17,11 +17,11 @@ me:
   # Small words between key words (and, in, with) stay uncoloured (his ask).
   # **words** = white and bold · **words**{colour} = bold in a colour:
   # cyan (the lead word of line 1, and Physical AI wherever it appears) · green (fields: what I study and work on) · pink (people) · gold (honours) · orange (roles)
-  # · mcgill · canada · concordia (burgundy) · purple (MISC) · kinova
+  # · mcgill · mila (Mila's plum) · canada · concordia (burgundy) · purple (MISC) · kinova
   hero_kicker: Welcome to my little progress tracker. I'm
   title_lines:
     - "**Robotics**{cyan} obsessed, currently focused on **dexterous**{green} and **multimodal manipulation**{green}"
-    - "MSc in **Robotics & AI**{green} at **McGill**{mcgill}, supervised by **David Meger**{pink}"
+    - "MSc in **Robotics & AI**{green} at **McGill**{mcgill} / **Mila**{mila}, supervised by **David Meger**{pink}"
     - "B.Eng. in **Electrical Engineering**{green} from **Concordia**{concordia}, with **distinction**{concordia}"
     - "**Co-founder**{orange} and **lead**{orange} at **MISC Robotics**{purple}"
     - "Previously in **Physical AI**{cyan} R&D at **Kinova**{kinova}"
@@ -51,7 +51,7 @@ me:
   highlights:
     - value: MSc
       caption: 2026 – 2028
-      text: "Robotics & AI at **McGill**'s [Mobile Robotics Lab](https://www.cim.mcgill.ca/~mrl/), supervised by **David Meger**. Dexterous manipulation: robot hands that learn to grasp and handle objects **using touch**."
+      text: "Robotics & AI at **McGill** / **Mila**, in the [Mobile Robotics Lab](https://www.cim.mcgill.ca/~mrl/), supervised by **David Meger**. Dexterous manipulation: robot hands that learn to grasp and handle objects **using touch**."
     - value: B.Eng.
       caption: 2022 – 2026
       text: "**Electrical Engineering** at **Concordia**, with distinction. Dean's List 2024–25."

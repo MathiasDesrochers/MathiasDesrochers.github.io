@@ -1,6 +1,6 @@
 // Title lines on the first screen. Key words are marked in profile.yaml:
 //   **words**          → white, bold
-//   **words**{colour}  → bold, in that colour: cyan, green, pink, gold, orange, mcgill, canada, concordia, purple, kinova
+//   **words**{colour}  → bold, in that colour: cyan, green, pink, gold, orange, mcgill, mila, canada, concordia, purple, kinova
 // Used both when the page is built and by the browser script that swaps the lines.
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

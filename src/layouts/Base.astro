@@ -30,7 +30,10 @@ const jsonLd = {
   url: Astro.site?.toString(),
   image: ogImage,
   jobTitle: 'MSc researcher in robotics and AI',
-  affiliation: { '@type': 'CollegeOrUniversity', name: 'McGill University' },
+  affiliation: [
+    { '@type': 'CollegeOrUniversity', name: 'McGill University' },
+    { '@type': 'ResearchOrganization', name: 'Mila - Quebec AI Institute', url: 'https://mila.quebec/' },
+  ],
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Concordia University' }],
   knowsAbout: me.interests,
   sameAs: me.links.filter((l) => l.url.startsWith('http')).map((l) => l.url),
