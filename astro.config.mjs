@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// The public address of the site. When the custom domain is live, change it here
+// The public address of the site (custom domain since 2026-12-18). To change it, change it here
 // (and put the domain alone in public/CNAME). The GitHub workflow can also pass SITE_URL.
-const SITE = process.env.SITE_URL ?? 'https://mathiasdesrochers.github.io';
+const SITE = process.env.SITE_URL ?? 'https://mathiasdesrochers.dev';
 
 export default defineConfig({
   site: SITE,
