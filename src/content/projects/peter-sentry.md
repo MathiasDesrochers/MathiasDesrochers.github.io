@@ -4,7 +4,7 @@ tagline: A two-wheeled sentry robot built in 24 hours, with an autonomous mode t
 date: 2026-01-25
 period: Jan 2026
 category: hackathon
-role: Team member
+role: Team lead # his word, 2026-12-19: "i was also team lead there"
 award: "ConUHacks 2026, **Best Hardware (1st)**"
 tags: [hackathon, ESP32-S3, computer vision, ResNet, imitation learning, op-amp, 3D printing]
 order: 15
