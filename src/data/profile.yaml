@@ -99,6 +99,7 @@ me:
     - { label: GitHub, url: "https://github.com/MathiasDesrochers", icon: github }
     - { label: LinkedIn, url: "https://www.linkedin.com/in/mathias-desrochers-255546255/", icon: linkedin }
     - { label: Google Scholar, url: "https://scholar.google.ca/citations?user=OTuYx3gAAAAJ", icon: scholar } # his profile, made 2026-12-18
+    - { label: CV (PDF), url: "/Mathias_Desrochers_CV.pdf", icon: cv } # his CV from Overleaf, the copy without the phone (2026-12-19)
     - { label: arXiv (DexSuite), url: "https://arxiv.org/abs/2610.37799", icon: arxiv }
 
   now:

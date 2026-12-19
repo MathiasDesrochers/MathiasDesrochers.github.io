@@ -10,5 +10,7 @@ export default defineConfig({
   site: SITE,
   integrations: [sitemap()],
   build: { format: 'directory' },
+  // The old /cv/ page (a CV built from the site's data) forwards to his real CV, a PDF (2026-12-19).
+  redirects: { '/cv': '/Mathias_Desrochers_CV.pdf' },
   devToolbar: { enabled: false },
 });
