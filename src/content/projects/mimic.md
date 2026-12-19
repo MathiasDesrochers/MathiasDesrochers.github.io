@@ -14,7 +14,7 @@ facts:
   - "An omnidirectional base, a full desktop PC onboard, **2 follower + 2 leader arms**: built by our team"
   - "**VLAs fine-tuned** on our own demonstrations on Concordia's GPU cluster, then run on the robot"
   - "About **$5.5K**: under **3%** of the $200K+ lab robot it was built to train for"
-  - "**$45K raised**: one shared total with **MISC Robotics**, the startup Mimic became"
+  - "**$45K won**: one shared total with **MISC Robotics**, the startup Mimic became"
 order: 1
 url: https://the-mimic-robotics.github.io/
 url_label: Read the paper

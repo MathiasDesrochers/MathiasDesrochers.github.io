@@ -56,11 +56,12 @@ me:
       caption: 2022 – 2026
       text: "**Electrical Engineering** at **Concordia**, with distinction. Dean's List 2024–25."
     - value: "$45K"
-      caption: raised
+      caption: won with a student engineering project
       text: "one total for **Mimic** and **MISC Robotics**, the startup it became: **$10K** for getting into Concordia's Gina Cody School Innovation Fund, a startup accelerator (one of **6 teams out of 65**), **$20K** for **Most Innovative** and **Best Pitch** among those 6 teams after its six months, and **$15K** from grants and our first paid contract."
-    - value: 4 months
-      caption: Kinova, 2026
-      text: "**Physical AI** R&D at **Kinova**: end-to-end robot learning on Gen3 arms, from data collection to a fine-tuned VLA demo for the CEO."
+    # 15 months = AAVAA Jun – Dec 2023 (7) + McGill's lab May – Aug 2025 (4) + Kinova May – Aug 2026 (4), LinkedIn dates (his number, 2026-12-18).
+    - value: 15 months
+      caption: of internships
+      text: "**Physical AI** R&D at **Kinova**, up to a fine-tuned VLA demo for the CEO; robot research at **McGill**'s Mobile Robotics Lab; embedded firmware and hardware at **AAVAA**."
     - value: 5×
       caption: first place
       text: "in engineering competitions as team lead, including **1st in Canada** at the Canadian Engineering Competition 2025."

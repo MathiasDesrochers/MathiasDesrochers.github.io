@@ -15,7 +15,7 @@ facts:
   - "**Axe4**, our teleoperation arm: one controller for any robot arm"
   - "Revived McGill's **$200K+ Kinova MOVO**"
   - "One of **6 teams out of 65** in Concordia's Gina Cody School Innovation Fund (**$10K**)"
-  - "A **first paid contract**; **$45K raised** with Mimic"
+  - "A **first paid contract**; **$45K won** with Mimic"
 order: 2
 url: https://www.misc-robotics.com/
 image: /images/projects/misc-robotics-axe4.jpg # his pick (2026-12-18): the frame at 3 s of the Mimic site's "Axe4 Teleoperation Controller" video (assets/video-axe-teleop.mp4)
