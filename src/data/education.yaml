@@ -1,0 +1,35 @@
+# Degrees and schools. `expected: true` = still in progress.
+mcgill:
+  degree: MSc Computer Science (thesis), Robotics & AI
+  school: McGill University
+  school_url: https://www.mcgill.ca/
+  start: 2026-09-01
+  end: 2028-08-31
+  expected: true
+  detail: Mobile Robotics Lab, supervised by Prof. David Meger.
+  bullets:
+    - "Research: physical AI for dexterous manipulation, tactile sensing and self-learning grasping."
+concordia:
+  degree: B.Eng. Electrical Engineering, with Distinction
+  school: Concordia University
+  school_url: https://www.concordia.ca/
+  start: 2022-09-01
+  end: 2026-04-30
+  detail: Control systems and machine learning.
+  bullets:
+    - "Dean's List, Gina Cody School of Engineering and Computer Science (2024-25)."
+    - "Graduate-level courses: Linear Systems, Machine Learning & Evolutionary Algorithms, Autonomy for Mobile Robots (EKF sensor fusion)."
+    - "Capstone: founder and team lead of Mimic (7 members)."
+mila-summer-school:
+  degree: Robotics Summer School
+  school: Mila, Quebec AI Institute
+  school_url: https://mila.quebec/
+  start: 2025-08-01
+  end: 2025-08-31
+  detail: "Reinforcement learning in Isaac Lab on a Unitree quadruped; designed the reward functions."
+cegep-victoriaville:
+  degree: DEC, Pure and Applied Sciences
+  school: Cégep de Victoriaville
+  start: 2019-08-01
+  end: 2021-05-31
+  detail: Member of the volleyball team.

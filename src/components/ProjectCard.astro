@@ -1,0 +1,38 @@
+---
+// A small project card. The whole card opens the project's own site or video (`url`, new tab), or its
+// page here when it has none (Robowars, the RC car, Cody...). The small buttons open its other links.
+import type { CollectionEntry } from 'astro:content';
+import Planet from './Planet.astro';
+import Icon from './Icon.astro';
+import { CATEGORY_LABEL, projectHref, goLabel, linkKind, inline } from '../lib/util';
+
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean }
+const { project, eager = false } = Astro.props;
+const p = project.data;
+const ext = !!p.url;
+const go = goLabel(p.url, p.url_label);
+---
+<article class:list={['pcard glass reveal', { wip: p.wip }]} data-cat={p.category}>
+  {p.wip && <span class="wip-band">Under construction</span>}
+  <div class="media">
+    {p.image
+      ? <img src={p.image} alt={p.image_alt ?? p.title} loading={eager ? 'eager' : 'lazy'} decoding="async" style={p.image_pos ? `object-position:${p.image_pos}` : undefined} />
+      : <Planet seed={project.id} label={`A generated planet for ${p.title}`} />}
+    <span class="chip accent badge">{CATEGORY_LABEL[p.category]}</span>
+    {p.status === 'ongoing' && <span class="chip live">● live</span>}
+  </div>
+  <div class="body">
+    <h3><a class="card-link" href={projectHref(project)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>{p.title}</a></h3>
+    <p class="tl">{p.tagline}</p>
+    {p.award && <div class="award-badge"><Icon name={p.award_icon ?? 'award'} size={15} /><span set:html={inline(p.award)} /></div>}
+    {p.versions.length > 0 && <div class="years" aria-label="Versions">{p.versions.map((v) => <span>{v.year}</span>)}</div>}
+    <div class="meta"><span>{p.period}</span><span class="go">{go.short} <Icon name={go.icon} size={13} /></span></div>
+    {p.links.length > 0 && (
+      <div class="card-links">
+        {p.links.slice(0, 3).map((l) => (
+          <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener"><Icon name={l.icon ?? linkKind(l.url).icon} size={12} /> {l.label}</a>
+        ))}
+      </div>
+    )}
+  </div>
+</article>

@@ -1,0 +1,97 @@
+# Jobs, research positions, startup and leadership roles. No `end` = present.
+# kind: research | industry | startup | leadership | other
+mcgill-msc:
+  role: Graduate Researcher (MSc)
+  org: Mobile Robotics Lab, McGill University
+  start: 2026-09-01
+  location: Montréal, QC
+  kind: research
+  summary: Physical AI for dexterous manipulation, supervised by Prof. David Meger.
+  bullets:
+    - Manipulation, tactile sensing and self-learning grasping.
+    - Building robot hands that learn to grasp on their own in the real world, using touch.
+misc-robotics:
+  role: Co-founder & CEO
+  org: MISC Robotics
+  start: 2025-06-01
+  location: Montréal, QC
+  kind: startup
+  summary: Low-cost hardware and physical AI solutions for robotics research labs, spun out of our Mimic capstone.
+  bullets:
+    - Led a team of up to 12 people.
+    - Haptic teleoperation controllers for robot arms.
+    - "Gina Cody School Innovation Fund, a startup accelerator: accepted as one of 6 teams out of 65 ($10K), then Best Pitch and Most Innovative after six months ($20K)."
+kinova:
+  role: R&D Engineering Intern, Physical AI
+  org: Kinova
+  org_url: https://www.kinovarobotics.com/
+  start: 2026-05-01
+  end: 2026-08-31
+  location: Boisbriand, QC
+  kind: industry
+  summary: One of the first engineers doing end-to-end physical AI at Kinova R&D, across AI and hardware.
+  bullets:
+    - Integrated LeRobot with the Kinova Gen3 for data collection, training and deployment.
+    - Trained and evaluated VLA and end-to-end policies on the Gen3.
+    - Designed a custom PCB for the Gen3.
+    - "Replicated HIL-SERL, built an ALOHA-style setup with two Gen3 Lite arms, and closed with a demo to the CEO: dual-arm cube picking in an endless loop with a fine-tuned VLA."
+mcgill-mrl-intern:
+  role: Research Intern
+  org: Mobile Robotics Lab, McGill University
+  start: 2025-01-01
+  end: 2025-08-31
+  location: Montréal, QC
+  kind: research
+  summary: Honours research course, then a summer internship, under Prof. David Meger.
+  bullets:
+    - "Brought the lab's Kinova MOVO back to life: electronics, ROS 2 from scratch, Docker, a network across its three computers, Nav2."
+    - Built teleoperation for DexSuite, a simulator for dexterous manipulation (McGill / Mila). Co-author of the paper.
+    - Deployed physical AI on a bimanual mobile robot.
+nanostride:
+  role: Electrical Lead
+  org: NanoStride
+  org_url: https://www.linkedin.com/company/nanostride/
+  start: 2023-05-01
+  end: 2025-05-31
+  location: Montréal, QC
+  kind: other
+  summary: "Led the electrical team of Cody, a human-sized robot built to guide people around the university."
+  bullets:
+    - Power distribution and several PCBs with switching step-down converters.
+    - BJT-based reverse-voltage and overcurrent protection.
+    - An ESP32, a Raspberry Pi 4B and a Jetson Nano integrated on a custom board.
+aavaa:
+  role: Firmware & Hardware Engineering Intern
+  org: AAVAA
+  start: 2023-06-01
+  end: 2023-12-31
+  location: Montréal, QC
+  kind: industry
+  summary: Smart glasses that track eye movement so people with paralysis can control devices.
+  bullets:
+    - Firmware for next-generation chips in embedded C on Zephyr RTOS, with Bluetooth 5.4 (STM32 to nRF).
+    - Hardware research, prototyping and testing of EEG/EKG sensors.
+    - Reverse-engineered a smart plug to control it from a microcontroller.
+ieee-concordia:
+  role: Vice-President (Finance; Projects & Lab Services)
+  org: IEEE Concordia Student Branch
+  start: 2022-08-01
+  end: 2026-08-31
+  location: Montréal, QC
+  kind: leadership
+  summary: Four years on the executive. Helped grow the branch past 100 active members and led hands-on technical projects.
+  bullets:
+    - Led the Smart RC Marshmallow Cannon (12+ members) and sumo-robot projects; applied for grants and guided teams.
+    - Onboarded and trained new members and ran the lab.
+    - The branch won Concordia's best society, most helpful and most influential awards.
+engineering-games:
+  role: Delegate, La Machine
+  org: Concordia Engineering Games
+  start: 2022-09-01
+  end: 2025-03-31
+  location: Québec
+  kind: leadership
+  summary: "Delegate for Concordia at the Québec Engineering Games (Jeux de génie): built La Machine, the machine-building challenge."
+  bullets:
+    - Competed at the 2023 Games in Québec City and the 2024 Games in Sherbrooke.
+  on_cv: false

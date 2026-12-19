@@ -1,0 +1,137 @@
+---
+// A page for each project that has no home of its own (no `url`): Robowars, the RC car, Cody...
+// Projects with a `url` (Mimic, MISC, Walking Leap...) get no page: their cards open that site (his rule, 2026-12-18).
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Planet from '../../components/Planet.astro';
+import Icon from '../../components/Icon.astro';
+import Clip from '../../components/Clip.astro';
+import { getProjects } from '../../lib/data';
+import { CATEGORY_LABEL, inline, linkKind } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const projects = (await getProjects()).filter((p) => !p.data.url);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, prev: projects[i + 1], next: projects[i - 1] },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const ext = (url: string) => url.startsWith('http');
+---
+<Base title={p.title} description={p.tagline} image={p.image} solidNav>
+  <main class="page" id="main">
+    <div class="crumbs"><a href="/">home</a> / <a href="/projects/">projects</a> / {project.id}</div>
+    <div class="chips" style="margin-bottom:1rem">
+      <span class="chip accent">{CATEGORY_LABEL[p.category]}</span>
+      {p.status === 'ongoing' && <span class="chip">● ongoing</span>}
+      {p.award && !p.highlight && <span class="chip award"><Icon name={p.award_icon ?? 'award'} size={12} /> <span set:html={inline(p.award)} /></span>}
+    </div>
+    <h1>{p.title}</h1>
+    <p class="tagline">{p.tagline}</p>
+
+    {p.highlight && (
+      <aside class="proj-highlight" aria-label="Highlight">
+        <span class="ph-k"><Icon name="star" size={15} /> Highlight</span>
+        <p set:html={inline(p.highlight)} />
+      </aside>
+    )}
+
+    {p.video
+      ? (
+        <div class:list={['proj-video', { tall: p.video_tall }]}>
+          <iframe src={`https://www.youtube-nocookie.com/embed/${p.video}?rel=0`} title={`${p.title}: video`} loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+      )
+      : (
+        <div class="proj-media" style={p.image_ratio ? `aspect-ratio:${p.image_ratio}` : undefined}>
+          {p.image ? <img src={p.image} alt={p.image_alt ?? p.title} style={p.image_pos ? `object-position:${p.image_pos}` : undefined} /> : <Planet seed={project.id} label={`A generated planet for ${p.title}`} />}
+        </div>
+      )}
+
+    <dl class="proj-meta">
+      <div class="glass"><dt>When</dt><dd>{p.period}</dd></div>
+      {p.role && <div class="glass"><dt>My role</dt><dd>{p.role}</dd></div>}
+      {p.team && <div class="glass"><dt>Team</dt><dd>{p.team}</dd></div>}
+    </dl>
+
+    {p.links.length > 0 && (
+      <div class="chips" style="gap:.6rem;margin-bottom:1.6rem">
+        {p.links.map((l) => (
+          <a class="btn small" href={l.url} target={ext(l.url) ? '_blank' : undefined} rel="noopener"><Icon name={l.icon ?? linkKind(l.url).icon} size={14} /> {l.label}</a>
+        ))}
+      </div>
+    )}
+
+    <article class="prose"><Content /></article>
+
+    {p.parts.length > 0 && (
+      <div class="parts">
+        {p.parts.map((part, i) => (
+          <section id={`part-${i + 1}`} class:list={['part glass reveal', { 'has-side': part.side, 'text-only': !part.side && part.clips.length === 0 }]}>
+            <header class="part-head">
+              <span class="part-n">{String(i + 1).padStart(2, '0')}</span>
+              <h2>{part.title}</h2>
+              {part.note && <span class="chip part-note"><Icon name="lock" size={12} /> {part.note}</span>}
+            </header>
+            <div class="part-main">
+              <div class="part-body">
+                {part.text && <p set:html={inline(part.text)} />}
+                {part.points.length > 0 && <ul>{part.points.map((t) => <li set:html={inline(t)} />)}</ul>}
+              </div>
+              {part.side && <Clip {...part.side} class="part-side" />}
+            </div>
+            {part.clips.length > 0 && (
+              <div class:list={['part-clips', `n${part.clips.length}`]}>
+                {part.clips.map((c) => <Clip {...c} />)}
+              </div>
+            )}
+            {part.clips_caption && <p class="part-cap" set:html={inline(part.clips_caption)} />}
+          </section>
+        ))}
+      </div>
+    )}
+
+    {p.versions.length > 0 && (
+      <ol class="versions">
+        {p.versions.map((v) => (
+          <li class:list={['version glass reveal', { 'no-media': !v.image }]}>
+            {v.image && <div class="v-media"><img src={v.image} alt={v.image_alt ?? `${p.title}, ${v.year}`} loading="lazy" decoding="async" /></div>}
+            <div class="v-body">
+              <span class="v-year">{v.year}</span>
+              {v.name && <h3>{v.name}</h3>}
+              <p set:html={inline(v.text)} />
+              {v.links.length > 0 && (
+                <div class="card-links">
+                  {v.links.map((l) => <a href={l.url} target={ext(l.url) ? '_blank' : undefined} rel="noopener"><Icon name={l.icon ?? linkKind(l.url).icon} size={12} /> {l.label}</a>)}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+
+    {p.gallery.length > 0 && (
+      <div class="gallery">
+        {p.gallery.map((g) => (
+          <figure class="reveal">
+            <a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" /></a>
+            {g.caption && <figcaption set:html={inline(g.caption)} />}
+          </figure>
+        ))}
+      </div>
+    )}
+
+    {p.tags.length > 0 && <div class="chips" style="margin-top:1.6rem">{p.tags.map((t) => <span class="chip">#{t}</span>)}</div>}
+
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a class="glass" href={`/projects/${prev.id}/`}><small>← older</small>{prev.data.title}</a> : <span></span>}
+      {next ? <a class="glass next" href={`/projects/${next.id}/`}><small>newer →</small>{next.data.title}</a> : <span></span>}
+    </nav>
+  </main>
+</Base>

@@ -1,0 +1,29 @@
+---
+// A clip or a photo on a project page (the `clip` shape in content.config.ts).
+// A video is silent and loops; `clips()` in scripts/ui.ts plays it only while it's on screen,
+// and never under reduced motion (then it waits with its controls). Files live in public/videos/,
+// so they work the same locally and on GitHub Pages.
+import { inline } from '../lib/util';
+
+interface Props {
+  src: string;
+  poster?: string;
+  caption?: string;
+  alt?: string;
+  tall?: boolean;
+  speed?: string;
+  class?: string;
+}
+const { src, poster, caption, alt, tall = false, speed, class: cls } = Astro.props;
+const isVideo = /\.(mp4|webm)$/i.test(src);
+const label = alt ?? caption?.replace(/[*`]/g, '') ?? '';
+---
+<figure class:list={['clip', { tall }, cls]}>
+  <div class="clip-frame">
+    {isVideo
+      ? <video src={src} poster={poster} muted loop playsinline controls preload="metadata" data-clip aria-label={label}></video>
+      : <a href={src} target="_blank" rel="noopener"><img src={src} alt={label} loading="lazy" decoding="async" /></a>}
+    {speed && <span class="clip-speed" title={`Sped up ${speed}`}>{speed}</span>}
+  </div>
+  {caption && <figcaption set:html={inline(caption)} />}
+</figure>

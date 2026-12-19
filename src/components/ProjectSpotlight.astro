@@ -1,0 +1,43 @@
+---
+// A big project card for the top of the home page: large image, title, a few key facts with numbers.
+// Projects with `spotlight: true` get one (Mimic, MISC Robotics and Kinova, his picks on 2026-12-18). Image side alternates.
+// The whole card opens the project's own site (`url`) in a new tab, or its page here when it has none (Kinova);
+// the small buttons open its other links.
+import type { CollectionEntry } from 'astro:content';
+import Planet from './Planet.astro';
+import Icon from './Icon.astro';
+import { CATEGORY_LABEL, projectHref, goLabel, linkKind, inline } from '../lib/util';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const p = project.data;
+const ext = !!p.url;
+const go = goLabel(p.url, p.url_label);
+---
+<article class:list={['spot reveal', { wip: p.wip }]} data-cat={p.category}>
+  {p.wip && <span class="wip-band">Under construction</span>}
+  <div class="spot-media">
+    {p.image
+      ? <img src={p.image} alt={p.image_alt ?? p.title} loading="lazy" decoding="async" style={p.image_pos ? `object-position:${p.image_pos}` : undefined} />
+      : <Planet seed={project.id} label={`A generated planet for ${p.title}`} />}
+    {p.status === 'ongoing' && <span class="chip live">● live</span>}
+  </div>
+  <div class="spot-body">
+    <span class="spot-kicker">{CATEGORY_LABEL[p.category]} · {p.period}</span>
+    <h3><a class="card-link" href={projectHref(project)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>{p.title}</a></h3>
+    {p.role && <p class="spot-role"><span class="k">My role</span> {p.role}</p>}
+    <p class="tl">{p.tagline}</p>
+    {p.award && <div class="award-badge"><Icon name={p.award_icon ?? 'award'} size={17} /><span set:html={inline(p.award)} /></div>}
+    {p.facts.length > 0 && <ul class="spot-facts">{p.facts.map((f) => <li set:html={inline(f)} />)}</ul>}
+    <div class="spot-foot">
+      <span class="spot-go">{go.text} <Icon name={go.icon} size={16} /></span>
+      {p.links.length > 0 && (
+        <div class="card-links">
+          {p.links.map((l) => (
+            <a href={l.url} target="_blank" rel="noopener"><Icon name={l.icon ?? linkKind(l.url).icon} size={13} /> {l.label}</a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,28 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+const me = (await getEntry('profile', 'me'))!.data;
+const built = new Date();
+const builtStr = built.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/Toronto' });
+---
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      © {built.getFullYear()} {me.name} · Montréal · <span class="mono">last update {builtStr}</span>
+    </div>
+    <div style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
+      {me.links.filter((l) => !['file', 'arxiv'].includes(l.icon ?? '')).map((l) => (
+        <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={l.label} title={l.label}>
+          <Icon name={l.icon ?? 'link'} brand />
+        </a>
+      ))}
+      <span class="totem" title="Is this real? The top is still spinning.">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v3M7 9h10l-5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <ellipse cx="12" cy="9" rx="5" ry="1.6" fill="none" stroke="currentColor" stroke-width="1.7" />
+        </svg>
+        <span class="mono" style="font-size:.75rem">still spinning</span>
+      </span>
+    </div>
+  </div>
+</footer>

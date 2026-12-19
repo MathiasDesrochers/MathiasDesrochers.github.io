@@ -1,0 +1,248 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Section from '../components/Section.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectSpotlight from '../components/ProjectSpotlight.astro';
+import Icon from '../components/Icon.astro';
+import {
+  getProfile, getNews, getProjectsByOrder, getExperience, getEducation, getAwards, getPublications, getPassions,
+} from '../lib/data';
+import { inline, monthYear, span, stardate, iso, projectHref } from '../lib/util';
+
+const me = await getProfile();
+const news = await getNews();
+const allProjects = await getProjectsByOrder();
+const spotlight = allProjects.filter((p) => p.data.spotlight);
+const moreProjects = allProjects.filter((p) => !p.data.spotlight);
+const projectById = new Map(allProjects.map((p) => [p.id, p]));
+const experience = await getExperience();
+const education = await getEducation();
+const awards = await getAwards();
+const pubs = await getPublications();
+const passions = await getPassions();
+const firsts = awards.filter((a) => a.data.first_place).length;
+
+const SECTIONS = [
+  { id: 'projects', title: 'Projects' },
+  { id: 'about', title: 'About' },
+  { id: 'honors', title: 'Honors' },
+  { id: 'research', title: 'Research' },
+  { id: 'trajectory', title: 'Trajectory' },
+  { id: 'log', title: 'Mission log' },
+  { id: 'offduty', title: 'Off-duty' },
+  { id: 'contact', title: 'Contact' },
+];
+const n = (id: string) => SECTIONS.findIndex((s) => s.id === id) + 1;
+const NEWS_SHOWN = 6;
+const KIND_ICON: Record<string, string> = { research: '🔬', industry: '🦾', startup: '🚀', leadership: '⚙️', other: '🔧' };
+---
+<Base>
+  <Hero />
+  <div class="shell" id="main">
+    <Sidebar sections={SECTIONS} />
+    <main class="content">
+
+      {me.values && (
+        <div class="values reveal">
+          <span class="values-label">{me.values.label}</span>
+          <ul>{me.values.items.map((v) => <li>{v}</li>)}</ul>
+        </div>
+      )}
+
+      <Section id="projects" n={n('projects')} title="Projects" more={{ href: '/projects/', label: `all ${allProjects.length}, by kind` }}>
+        <!-- His ask (2026-12-18): the two main projects big, then a smaller card for every other one.
+             A card opens the project's own site or video; only projects without one get a page here. -->
+        <div class="spots">
+          {spotlight.map((p) => <ProjectSpotlight project={p} />)}
+        </div>
+        <h3 class="sub-head">More projects</h3>
+        <div class="pgrid">
+          {moreProjects.map((p) => <ProjectCard project={p} />)}
+        </div>
+      </Section>
+
+      <Section id="about" n={n('about')} title="About">
+        <!-- The highlights, short: a big number, one or two lines. -->
+        <ul class="highlights">
+          {me.highlights.map((h) => (
+            <li class="hl reveal">
+              <div class="hl-v"><b>{h.value}</b><span>{h.caption}</span></div>
+              <p set:html={inline(h.text)} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="honors" n={n('honors')} title="Honors">
+        <div class="trophy-row glass reveal">
+          <span class="big grad-text">{firsts}×</span>
+          <span>first place, from the Québec Junior Design competition to <strong>1st in Canada</strong> at the Canadian Engineering Competition.</span>
+        </div>
+        <ul class="awards reveal">
+          {awards.map((a) => (
+            <li>
+              <div>
+                <div class="t">{a.data.first_place && <span class="first" aria-label="first place">★</span>}
+                  {(() => {
+                    const proj = a.data.project ? projectById.get(a.data.project) : undefined;
+                    if (!proj) return a.data.title;
+                    const ext = !!proj.data.url;
+                    return <a href={projectHref(proj)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>{a.data.title}</a>;
+                  })()}
+                </div>
+                <div class="o">{a.data.org}{a.data.detail && ` · ${a.data.detail}`}</div>
+              </div>
+              <div>
+                <div class="d">{monthYear(a.data.date)}</div>
+                {a.data.amount && <div class="amt">{a.data.amount}</div>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="research" n={n('research')} title="Research">
+        <div class="focus glass reveal">
+          <div>
+            <span class="k">Current focus</span>
+            <p>Robot hands that learn to grasp and handle objects <span class="grad-text">using touch</span>, and get better on their own in the real world.</p>
+            <div class="chips">{me.interests.map((i) => <span class="chip">{i}</span>)}</div>
+          </div>
+          <svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><linearGradient id="fg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" /><stop offset="1" stop-color="var(--accent-3)" /></linearGradient></defs>
+            <circle cx="50" cy="50" r="46" fill="none" stroke="url(#fg)" stroke-width="1.5" stroke-dasharray="3 5" />
+            <circle cx="50" cy="50" r="32" fill="none" stroke="url(#fg)" stroke-width="1.5" opacity=".7" />
+            <circle cx="50" cy="50" r="18" fill="none" stroke="url(#fg)" stroke-width="1.5" opacity=".5" />
+            <circle cx="50" cy="50" r="5" fill="url(#fg)" />
+          </svg>
+        </div>
+        <h3 class="sub-head">Publications</h3>
+        <div class="pubs">
+          {pubs.map((p) => (
+            <article class="pub glass reveal">
+              <h3>{p.data.title}</h3>
+              <div class="authors" set:html={p.data.authors.map((a) => (a === p.data.me ? `<b>${a}</b>` : a)).join(', ')} />
+              <div class="venue">{p.data.venue}, {p.data.date.getUTCFullYear()}{p.data.status && ` · ${p.data.status}`}</div>
+              {p.data.note && <p class="note" set:html={inline(p.data.note)} />}
+              <div class="row">
+                {p.data.links.map((l) => (
+                  <a class="btn small" href={l.url} target="_blank" rel="noopener"><Icon name={l.icon ?? 'link'} size={14} /> {l.label}</a>
+                ))}
+              </div>
+              {p.data.bibtex && (
+                <details><summary>BibTeX</summary><pre>{p.data.bibtex}</pre></details>
+              )}
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="trajectory" n={n('trajectory')} title="Trajectory">
+        <h3 class="sub-head" style="margin-top:0">Experience</h3>
+        <ol class="timeline">
+          {experience.map((e) => (
+            <li class:list={['reveal', { now: !e.data.end }]}>
+              <div class="titem glass">
+                <header>
+                  <div>
+                    <span class="kind">{KIND_ICON[e.data.kind]} {e.data.kind}</span>
+                    <h3>{e.data.role}</h3>
+                    <div class="org">{e.data.org_url ? <a href={e.data.org_url} target="_blank" rel="noopener">{e.data.org}</a> : e.data.org}</div>
+                  </div>
+                  <span class="when">{span(e.data.start, e.data.end)}</span>
+                </header>
+                <p set:html={inline(e.data.summary)} />
+                {e.data.bullets.length > 0 && (
+                  <details>
+                    <summary>details</summary>
+                    <ul>{e.data.bullets.map((b) => <li set:html={inline(b)} />)}</ul>
+                  </details>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h3 class="sub-head">Education</h3>
+        <ol class="timeline">
+          {education.map((e) => (
+            <li class:list={['reveal', { now: e.data.expected }]}>
+              <div class="titem glass">
+                <header>
+                  <div>
+                    <h3>{e.data.degree}</h3>
+                    <div class="org">{e.data.school_url ? <a href={e.data.school_url} target="_blank" rel="noopener">{e.data.school}</a> : e.data.school}</div>
+                  </div>
+                  <span class="when">{span(e.data.start, e.data.end, e.data.expected)}</span>
+                </header>
+                {e.data.detail && <p set:html={inline(e.data.detail)} />}
+                {e.data.bullets.length > 0 && (
+                  <details>
+                    <summary>details</summary>
+                    <ul>{e.data.bullets.map((b) => <li set:html={inline(b)} />)}</ul>
+                  </details>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="log" n={n('log')} title="Mission log">
+        <ul class="log reveal">
+          {news.slice(0, NEWS_SHOWN).map((item) => (
+            <li>
+              <time datetime={iso(item.data.date)}><b>SD {stardate(item.data.date)}</b>{monthYear(item.data.date)}</time>
+              <p set:html={inline(item.data.text)} />
+            </li>
+          ))}
+        </ul>
+        {news.length > NEWS_SHOWN && (
+          <details class="log-more">
+            <summary>+ {news.length - NEWS_SHOWN} older entries</summary>
+            <ul class="log">
+              {news.slice(NEWS_SHOWN).map((item) => (
+                <li>
+                  <time datetime={iso(item.data.date)}><b>SD {stardate(item.data.date)}</b>{monthYear(item.data.date)}</time>
+                  <p set:html={inline(item.data.text)} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </Section>
+
+      <Section id="offduty" n={n('offduty')} title="Off-duty">
+        <div class="passions">
+          {passions.map((p) => (
+            <div class="passion glass reveal">
+              <span class="ico" aria-hidden="true">{p.data.icon}</span>
+              <h3>{p.data.title}</h3>
+              {p.data.blurb && <p class="b">{p.data.blurb}</p>}
+              <ul>{p.data.items.map((i) => <li>{i.name}{i.note && <small> · {i.note}</small>}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="contact" n={n('contact')} title="Contact">
+        <div class="contact glass reveal">
+          <h3>Let's build something that <span class="grad-text">feels</span>.</h3>
+          <p>Research collaborations, robot hardware, internships, or just talking robots and sci-fi: my inbox is open.</p>
+          <div class="terminal" aria-hidden="true">
+            <div><span class="p">$</span> ping mathias</div>
+            <div class="o">reply from {me.location}: time=fast · languages=fr,en · coffee=yes</div>
+          </div>
+          <div class="row">
+            <a class="btn primary" href={`mailto:${me.email}`}><Icon name="mail" size={16} /> {me.email}</a>
+            {me.links.filter((l) => !l.url.startsWith('mailto')).map((l) => (
+              <a class="btn" href={l.url} target="_blank" rel="noopener"><Icon name={l.icon ?? 'link'} size={16} brand /> {l.label}</a>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+    </main>
+  </div>
+</Base>

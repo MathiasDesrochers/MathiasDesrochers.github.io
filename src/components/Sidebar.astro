@@ -1,0 +1,41 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { inline } from '../lib/util';
+
+interface Props { sections: { id: string; title: string }[] }
+const { sections } = Astro.props;
+const me = (await getEntry('profile', 'me'))!.data;
+const facts = (await getCollection('funfacts')).map((f) => inline(f.data.text));
+---
+<aside class="sidebar glass" aria-label="About Mathias">
+  <div class="avatar-wrap">
+    <img src={me.photo} alt={me.photo_alt} width="132" height="132" loading="lazy" decoding="async" />
+  </div>
+  <div class="side-id">
+    <h2>{me.name}</h2>
+    <p>{me.role}</p>
+    <div class="status" style="margin-top:.5rem"><span class="dot"></span>{me.status}</div>
+  </div>
+  <nav class="side-nav" aria-label="Sections">
+    {sections.map((s, i) => (
+      <a href={`#${s.id}`}><span class="n">{String(i + 1).padStart(2, '0')}</span>{s.title}</a>
+    ))}
+  </nav>
+  <div class="funfact" data-facts={JSON.stringify(facts)}>
+    <span class="label">Fun fact</span>
+    <p set:html={facts[0]} />
+    <button class="btn small" type="button"><Icon name="shuffle" size={14} /> another one</button>
+  </div>
+  <div class="copy-email">
+    <span>{me.email}</span>
+    <button type="button" data-copy={me.email} aria-label="Copy email address" title="Copy"><Icon name="copy" size={13} /></button>
+  </div>
+  <div class="socials">
+    {me.links.filter((l) => !['file', 'arxiv'].includes(l.icon ?? '')).map((l) => (
+      <a class="icon-btn" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={l.label} title={l.label}>
+        <Icon name={l.icon ?? 'link'} size={19} brand />
+      </a>
+    ))}
+  </div>
+</aside>

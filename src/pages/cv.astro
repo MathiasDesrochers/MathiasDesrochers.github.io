@@ -1,0 +1,146 @@
+---
+// The CV, built from the same data as the site, so it is never out of date.
+// "Print / save as PDF" gives a clean one-column document.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getProfile, getExperience, getEducation, getAwards, getPublications, getProjects } from '../lib/data';
+import { inline, monthYear, span } from '../lib/util';
+
+const me = await getProfile();
+const experience = (await getExperience()).filter((e) => e.data.on_cv);
+const education = await getEducation();
+const awards = await getAwards();
+const pubs = await getPublications();
+const projects = (await getProjects()).filter((p) => p.data.category !== 'research' && p.data.category !== 'industry').slice(0, 8);
+const site = Astro.site?.host ?? '';
+---
+<Base title="CV" description={`Curriculum vitae of ${me.name}: ${me.headline}.`} solidNav>
+  <main class="page cv-page" id="main">
+    <div class="cv-tools">
+      <div class="crumbs"><a href="/">home</a> / cv</div>
+      <button class="btn small" type="button" onclick="window.print()"><Icon name="printer" size={14} /> Print / save as PDF</button>
+    </div>
+
+    <article class="cv">
+      <header class="cv-head">
+        <div>
+          <h1>{me.name}</h1>
+          <p class="cv-role">{me.role} · {me.headline}</p>
+        </div>
+        <ul class="cv-contact">
+          <li><Icon name="mail" size={13} /> <a href={`mailto:${me.email}`}>{me.email}</a></li>
+          <li><Icon name="pin" size={13} /> {me.location}</li>
+          {site && <li><Icon name="globe" size={13} /> <a href="/">{site}</a></li>}
+          {me.links.filter((l) => l.icon === 'github' || l.icon === 'linkedin').map((l) => (
+            <li><Icon name={l.icon!} size={13} /> <a href={l.url}>{l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></li>
+          ))}
+        </ul>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        {education.map((e) => (
+          <div class="cv-item">
+            <div class="cv-line"><strong>{e.data.degree}</strong><span>{span(e.data.start, e.data.end, e.data.expected)}</span></div>
+            <div class="cv-sub">{e.data.school}{e.data.detail && <> · <span set:html={inline(e.data.detail)} /></>}</div>
+            {e.data.bullets.length > 0 && <ul>{e.data.bullets.map((b) => <li set:html={inline(b)} />)}</ul>}
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        {experience.map((e) => (
+          <div class="cv-item">
+            <div class="cv-line"><strong>{e.data.role}</strong><span>{span(e.data.start, e.data.end)}</span></div>
+            <div class="cv-sub">{e.data.org}{e.data.location && ` · ${e.data.location}`}</div>
+            <ul>
+              <li set:html={inline(e.data.summary)} />
+              {e.data.bullets.map((b) => <li set:html={inline(b)} />)}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Publications</h2>
+        {pubs.map((p) => (
+          <div class="cv-item">
+            <div><span set:html={p.data.authors.map((a) => (a === p.data.me ? `<b>${a}</b>` : a)).join(', ')} />. <em>{p.data.title}</em>. {p.data.venue}, {p.data.date.getUTCFullYear()}{p.data.status && ` (${p.data.status})`}.</div>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Honors & awards</h2>
+        <ul class="cv-awards">
+          {awards.map((a) => (
+            <li><span><strong>{a.data.title}</strong>, {a.data.org}{a.data.amount && ` · ${a.data.amount}`}</span><span>{monthYear(a.data.date)}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Selected projects</h2>
+        {projects.map((p) => (
+          <div class="cv-item">
+            <div class="cv-line"><strong>{p.data.title}</strong><span>{p.data.period}</span></div>
+            <div class="cv-sub">{p.data.tagline}{p.data.award && ` · ${p.data.award.replace(/\*\*/g, '')}`}</div>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <dl class="cv-skills">
+          {me.skills.map((s) => <><dt>{s.group}</dt><dd>{s.items.join(' · ')}</dd></>)}
+          <dt>Languages</dt><dd>{me.languages.map((l) => `${l.name} (${l.level})`).join(' · ')}</dd>
+        </dl>
+      </section>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .cv-page { max-width: 920px; }
+  .cv-tools { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .cv-tools .crumbs { margin: 0; }
+  .cv {
+    background: var(--surface-solid); color: var(--text); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: clamp(22px, 5vw, 56px); box-shadow: var(--shadow);
+    font-size: .93rem; line-height: 1.5;
+  }
+  .cv-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--accent-2); padding-bottom: 1rem; margin-bottom: .4rem; }
+  .cv h1 { font-size: 2.2rem; margin: 0 0 .2rem; }
+  .cv-role { color: var(--text-2); margin: 0; }
+  .cv-contact { list-style: none; margin: 0; padding: 0; font-size: .82rem; display: grid; gap: .15rem; color: var(--text-2); }
+  .cv-contact li { display: flex; align-items: center; gap: .4rem; }
+  .cv section { margin-top: 1.3rem; }
+  .cv h2 { font-size: .8rem; font-family: var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); border-bottom: 1px solid var(--border); padding-bottom: .3rem; margin-bottom: .7rem; }
+  .cv-item { margin-bottom: .75rem; break-inside: avoid; }
+  .cv-line { display: flex; justify-content: space-between; gap: 1rem; }
+  .cv-line span { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+  .cv-sub { color: var(--text-2); font-size: .88rem; }
+  .cv ul { margin: .3rem 0 0; padding-left: 1.1rem; color: var(--text-2); }
+  .cv ul li { margin-bottom: .1rem; }
+  .cv-awards { list-style: none; padding: 0 !important; }
+  .cv-awards li { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem 0; }
+  .cv-awards li span:last-child { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+  .cv-skills { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+  .cv-skills dt { font-weight: 600; }
+  .cv-skills dd { margin: 0; color: var(--text-2); }
+  @media print {
+    :global(.topnav), :global(.footer), :global(.skip), .cv-tools { display: none !important; }
+    :global(body) { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
+    :global(body::before) { display: none !important; }
+    .cv-page { padding: 0 !important; width: 100% !important; max-width: none; }
+    .cv { box-shadow: none; border: 0; padding: 0; background: #fff; color: #111; }
+    .cv h1, .cv strong, .cv dt { color: #111; }
+    .cv h2 { color: #0f766e; border-color: #ccc; }
+    .cv-sub, .cv ul, .cv-skills dd, .cv-role, .cv-contact { color: #333 !important; }
+    .cv-line span, .cv-awards li span:last-child { color: #555; }
+    .cv a { color: #0f766e; }
+    .cv-head { border-color: #0f766e; }
+  }
+  @page { margin: 14mm 14mm; }
+</style>

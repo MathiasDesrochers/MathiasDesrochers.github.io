@@ -1,0 +1,67 @@
+---
+// A procedurally generated planet, the same one every time for a given seed.
+// Projects without a photo get one (a nod to No Man's Sky).
+import { hash, rng } from '../lib/util';
+
+interface Props { seed: string; class?: string; label?: string }
+const { seed, class: cls = '', label } = Astro.props;
+
+const r = rng(hash(seed));
+const id = `p${hash(seed).toString(36)}`;
+const W = 400, H = 225;
+const hue = 150 + Math.floor(r() * 60); // teal → cyan → emerald
+const hue2 = hue + (r() < 0.5 ? -28 : 28);
+const cx = 140 + r() * 120;
+const cy = 95 + r() * 40;
+const R = 52 + r() * 30;
+const hasRing = r() < 0.55;
+const ringTilt = -25 + r() * 50;
+const ringRx = R * (1.6 + r() * 0.5);
+const ringRy = R * (0.28 + r() * 0.18);
+const stars = Array.from({ length: 46 }, () => ({ x: r() * W, y: r() * H, s: 0.4 + r() * 1.1, o: 0.25 + r() * 0.7 }));
+const bands = Array.from({ length: 3 + Math.floor(r() * 4) }, () => ({ y: cy - R + r() * 2 * R, h: 3 + r() * 12, o: 0.08 + r() * 0.2 }));
+const craters = Array.from({ length: Math.floor(r() * 5) }, () => {
+  const a = r() * Math.PI * 2, d = r() * R * 0.7;
+  return { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, rr: 3 + r() * 9 };
+});
+const moonA = r() * Math.PI * 2;
+const moon = { x: cx + Math.cos(moonA) * (R + 40 + r() * 30), y: cy + Math.sin(moonA) * (R * 0.6 + 20), rr: 6 + r() * 8 };
+---
+<svg class={`planet ${cls}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={label ?? 'A generated planet'}>
+  <defs>
+    <radialGradient id={`${id}-sky`} cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color={`hsl(${hue} 60% 10%)`} />
+      <stop offset="100%" stop-color="hsl(200 60% 3%)" />
+    </radialGradient>
+    <radialGradient id={`${id}-body`} cx="35%" cy="32%" r="75%">
+      <stop offset="0%" stop-color={`hsl(${hue} 75% 70%)`} />
+      <stop offset="55%" stop-color={`hsl(${hue2} 65% 38%)`} />
+      <stop offset="100%" stop-color={`hsl(${hue2} 70% 10%)`} />
+    </radialGradient>
+    <radialGradient id={`${id}-glow`} cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color={`hsl(${hue} 90% 60%)`} stop-opacity="0.35" />
+      <stop offset="100%" stop-color={`hsl(${hue} 90% 60%)`} stop-opacity="0" />
+    </radialGradient>
+    <clipPath id={`${id}-clip`}><circle cx={cx} cy={cy} r={R} /></clipPath>
+    <clipPath id={`${id}-front`}><rect x="0" y={cy} width={W} height={H} /></clipPath>
+  </defs>
+  <rect width={W} height={H} fill={`url(#${id}-sky)`} />
+  {stars.map((s) => <circle cx={s.x} cy={s.y} r={s.s} fill="#e6fffb" opacity={s.o} />)}
+  <circle cx={cx} cy={cy} r={R * 1.35} fill={`url(#${id}-glow)`} />
+  {hasRing && (
+    <g transform={`rotate(${ringTilt} ${cx} ${cy})`}>
+      <ellipse cx={cx} cy={cy} rx={ringRx} ry={ringRy} fill="none" stroke={`hsl(${hue} 80% 75%)`} stroke-opacity="0.35" stroke-width="5" />
+    </g>
+  )}
+  <circle cx={cx} cy={cy} r={R} fill={`url(#${id}-body)`} />
+  <g clip-path={`url(#${id}-clip)`}>
+    {bands.map((b) => <rect x={cx - R} y={b.y} width={R * 2} height={b.h} fill={`hsl(${hue2} 80% 85%)`} opacity={b.o} />)}
+    {craters.map((c) => <circle cx={c.x} cy={c.y} r={c.rr} fill={`hsl(${hue2} 60% 15%)`} opacity="0.35" />)}
+  </g>
+  {hasRing && (
+    <g transform={`rotate(${ringTilt} ${cx} ${cy})`} clip-path={`url(#${id}-front)`}>
+      <ellipse cx={cx} cy={cy} rx={ringRx} ry={ringRy} fill="none" stroke={`hsl(${hue} 85% 80%)`} stroke-opacity="0.7" stroke-width="5" />
+    </g>
+  )}
+  <circle cx={moon.x} cy={moon.y} r={moon.rr} fill={`hsl(${hue + 20} 30% 75%)`} opacity="0.85" />
+</svg>

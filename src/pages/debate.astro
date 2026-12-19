@@ -1,0 +1,26 @@
+---
+// The "current internal debate" page. Under construction for now (his word, 2026-12-17).
+import Base from '../layouts/Base.astro';
+import { getProfile } from '../lib/data';
+const me = await getProfile();
+const d = me.debate;
+---
+<Base title={`${d.sides[0].title} vs. ${d.sides[1].title}`} description={`${d.label}: ${d.question}`} solidNav>
+  <main class="page debate-page" id="main">
+    <div class="crumbs"><a href="/">home</a> / debate</div>
+    <span class="chip accent">{d.label}</span>
+    <h1 style="margin-top:.8rem">{d.sides[0].title} <span class="grad-text">vs.</span> {d.sides[1].title}</h1>
+    <p class="tagline">{d.question}</p>
+
+    <div class="debate-vs">
+      <div class="side a"><small>{d.sides[0].subtitle}</small><b>{d.sides[0].title}</b><p>{d.sides[0].text}</p></div>
+      <span class="vs" aria-label="versus">VS</span>
+      <div class="side b"><small>{d.sides[1].subtitle}</small><b>{d.sides[1].title}</b><p>{d.sides[1].text}</p></div>
+    </div>
+
+    <div class="construction">
+      <strong>🚧 Under construction.</strong> The arguments for each side are still being written.
+      Have a strong opinion either way? <a href={`mailto:${me.email}?subject=The%20debate`}>Tell me</a>.
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,66 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { tokensHtml, plainLine } from '../lib/tokens';
+const me = (await getEntry('profile', 'me'))!.data;
+const d = me.debate;
+---
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas aria-hidden="true"></canvas>
+
+  <div class="hud tl" aria-hidden="true">
+    <div><span class="dot"></span>proximity field · <b>online</b></div>
+    <div>range · <b data-hud="prox">scanning…</b></div>
+  </div>
+  <div class="hud tr" aria-hidden="true">
+    <div>{me.coords}</div>
+    <div>{me.location}</div>
+  </div>
+  <div class="hud bl" aria-hidden="true">
+    <div>contact events · <b data-hud="contacts">000</b></div>
+    <div>click anywhere to touch</div>
+  </div>
+  <div class="hud br" aria-hidden="true">
+    <div>mission · <b>physical ai</b></div>
+    <div>status · <b>building</b></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-kicker">{me.hero_kicker}</div>
+    <h1 data-hud="target">{me.name}</h1>
+
+    <!-- The title lines, all shown, one under the other and greyed out. One at a time lights up
+         in colour (a thin bar fills under it), then the next, in a loop. Hover or tap a line to light it. -->
+    <ul class="sr-only">{me.title_lines.map((l) => <li>{plainLine(l)}</li>)}</ul>
+    <div class="rotator" aria-hidden="true">
+      {me.title_lines.map((l, k) => <p class="rot-line" style={`--l:${k}`} set:html={tokensHtml(l)} />)}
+    </div>
+
+    <a class="cta-big" href="#projects">
+      <span class="pill">My portfolio</span>
+      <span class="arrow"><Icon name="chevrons-down" size={30} /></span>
+    </a>
+
+    <!-- The current internal debate: a small square, off to the side, so it doesn't compete with the lines. -->
+    <a class="debate-tile" href="/debate/">
+      <span class="dt-label">{d.label}</span>
+      <span class="dt-a">{d.sides[0].title}</span>
+      <span class="dt-vs">vs.</span>
+      <span class="dt-b">{d.sides[1].title}</span>
+      <span class="dt-go">{d.button} <Icon name="arrow" size={14} /></span>
+    </a>
+  </div>
+</section>
+
+<script>
+  import { startTactileField } from '../scripts/tactile-field';
+  const host = document.querySelector<HTMLElement>('.hero');
+  const canvas = host?.querySelector('canvas');
+  if (host && canvas) {
+    startTactileField(canvas, host, {
+      prox: host.querySelector('[data-hud="prox"]'),
+      contacts: host.querySelector('[data-hud="contacts"]'),
+      target: host.querySelector('[data-hud="target"]'),
+    });
+  }
+</script>

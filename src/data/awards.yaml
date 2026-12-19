@@ -1,0 +1,63 @@
+# Honors and awards, newest first on the page. first_place: true counts in the "first places" stat.
+# project: the id of a project file (src/content/projects/<id>.md) to link its story.
+# His account (2026-12-18): $10K on acceptance into the accelerator (6 of 65 teams), then $20K for Most Innovative
+# and Best Pitch after its six months, among those 6 teams. Shared by Mimic and MISC Robotics (the same team): listed once.
+innovation-fund:
+  date: 2026-05-25
+  title: Best Pitch and Most Innovative
+  org: Gina Cody School Innovation Fund, Concordia's startup accelerator
+  detail: "Accepted as one of 6 teams out of 65 ($10,000), then both awards among those 6 teams after the six-month program ($20,000). Mimic, then MISC Robotics, the startup it became."
+  amount: $10,000 + $20,000
+  project: misc-robotics
+conuhacks-2026:
+  date: 2026-01-25
+  title: Best Hardware, 1st place
+  org: ConUHacks 2026 (HackConcordia)
+  detail: PETER, a sentry robot built in 24 hours.
+  amount: 4 Raspberry Pi kits
+  first_place: true
+  project: peter-sentry
+mimic-funding:
+  date: 2025-09-01
+  title: Design team and competition funding
+  org: Concordia University
+  detail: Competitive funding for the Mimic capstone (7 members; founder and team lead).
+  amount: $15,000
+  project: mimic
+cec-2025:
+  date: 2025-03-01
+  title: 1st place in Canada, Senior Design
+  org: Canadian Engineering Competition (CEC) 2025
+  detail: Team lead, 4 members.
+  amount: $2,000
+  first_place: true
+cqi-2025:
+  date: 2025-01-15
+  title: Qualified for the nationals, Senior Design
+  org: Québec Engineering Competition (CQI) 2025
+  detail: Team lead, 4 members. The top two teams go on to represent Québec at the Canadian Engineering Competition, which we then won.
+deans-list:
+  date: 2025-04-30
+  title: Dean's List
+  org: Gina Cody School of Engineering and Computer Science, Concordia
+  detail: 2024-25 academic year.
+engr-290:
+  date: 2024-04-01
+  title: 1st place, Engineering Design Competition
+  org: Concordia University (ENGR 290)
+  detail: A fully autonomous hovercraft with PID control.
+  first_place: true
+  project: hovercraft
+makeuoft-2024:
+  date: 2024-02-15
+  title: 1st place overall
+  org: MakeUofT 2024, University of Toronto (Major League Hacking)
+  detail: Waste Wizard, a smart waste-sorting system; team of 3. Canada's biggest makeathon.
+  amount: $700
+  first_place: true
+  project: waste-wizard
+cqi-2024:
+  date: 2024-01-15
+  title: 1st place, Junior Design
+  org: Québec Engineering Competition (CQI) 2024
+  first_place: true

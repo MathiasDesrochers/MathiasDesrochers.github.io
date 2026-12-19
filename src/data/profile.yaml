@@ -1,0 +1,108 @@
+# Who I am. One entry, keyed "me". Every page reads it.
+# Inline Markdown works in text fields: **bold**, *italic*, [label](url).
+me:
+  name: Mathias Desrochers
+  short_name: Mathias
+  role: MSc Robotics & AI · McGill University
+  headline: Physical AI for dexterous manipulation and tactile grasping
+  status: MSc researcher · Mobile Robotics Lab, McGill
+  location: Montréal, Québec
+  coords: "45.50°N 73.57°W"
+  email: mathias.desrochers1@gmail.com
+  # Draft photo: my GitHub avatar. Replace with a file in public/images/ (e.g. /images/me.jpg).
+  photo: https://avatars.githubusercontent.com/u/122413277?v=4&s=460
+  photo_alt: Mathias at sunset by the sea
+
+  # First screen. His words (2026-12-17), cleaned up. All six lines show, stacked and greyed; one at a time lights up in colour.
+  # Small words between key words (and, in, with) stay uncoloured (his ask).
+  # **words** = white and bold · **words**{colour} = bold in a colour:
+  # cyan (the lead word of line 1, and Physical AI wherever it appears) · green (fields: what I study and work on) · pink (people) · gold (honours) · orange (roles)
+  # · mcgill · canada · concordia (burgundy) · purple (MISC) · kinova
+  hero_kicker: Welcome to my little progress tracker. I'm
+  title_lines:
+    - "**Robotics**{cyan} obsessed, currently focused on **dexterous**{green} and **multimodal manipulation**{green}"
+    - "MSc in **Robotics & AI**{green} at **McGill**{mcgill}, supervised by **David Meger**{pink}"
+    - "B.Eng. in **Electrical Engineering**{green} from **Concordia**{concordia}, with **distinction**{concordia}"
+    - "**Co-founder**{orange} and **lead**{orange} at **MISC Robotics**{purple}"
+    - "Previously in **Physical AI**{cyan} R&D at **Kinova**{kinova}"
+    - "**5× first place**{gold} in engineering competitions as **team lead**{orange}, including **1st**{canada} in **Canada**{canada}"
+
+  # The "current internal debate": a small square button on the first screen, and its page (/debate/).
+  debate:
+    label: Current internal debate
+    question: Where should my research go?
+    sides:
+      - title: Cyborgs
+        subtitle: improving humans
+        text: Augment people with smart prostheses and better bodies.
+      - title: A new existence
+        subtitle: embodied AI
+        text: Give AI a physical body, and help create a new species of smart robots.
+    button: Help me with my debate
+
+  # Core values: a small line at the top of the content, above the projects (his idea and words, 2026-12-18).
+  # Good faith = assume people mean well (his word). Fairness out, loyalty and gratitude in (his ask, 2026-12-18).
+  values:
+    label: Core values
+    items: [Respect, Trust, Good faith, Loyalty, Gratitude]
+
+  # About: the title lines again, short, with numbers (his ask, 2026-12-17: "people wont read something long").
+  # value = the big number on the left, caption = under it, text = one or two lines (inline Markdown). DRAFT wording.
+  highlights:
+    - value: MSc
+      caption: 2026 – 2028
+      text: "Robotics & AI at **McGill**'s [Mobile Robotics Lab](https://www.cim.mcgill.ca/~mrl/), supervised by **David Meger**. Dexterous manipulation: robot hands that learn to grasp and handle objects **using touch**."
+    - value: B.Eng.
+      caption: 2022 – 2026
+      text: "**Electrical Engineering** at **Concordia**, with distinction. Dean's List 2024–25."
+    - value: "$45K"
+      caption: raised
+      text: "one total for **Mimic** and **MISC Robotics**, the startup it became: **$10K** for getting into Concordia's Gina Cody School Innovation Fund, a startup accelerator (one of **6 teams out of 65**), **$20K** for **Most Innovative** and **Best Pitch** among those 6 teams after its six months, and **$15K** from grants and our first paid contract."
+    - value: 4 months
+      caption: Kinova, 2026
+      text: "**Physical AI** R&D at **Kinova**: end-to-end robot learning on Gen3 arms, from data collection to a fine-tuned VLA demo for the CEO."
+    - value: 5×
+      caption: first place
+      text: "in engineering competitions as team lead, including **1st in Canada** at the Canadian Engineering Competition 2025."
+    - value: 4 years
+      caption: IEEE Concordia
+      text: "Vice-president of IEEE Concordia, a student branch past 100 active members."
+
+  interests:
+    - Dexterous manipulation
+    - Tactile sensing
+    - Bimanual & mobile manipulation
+    - World models
+    - Online RL
+    - Imitation learning & VLAs
+    - Teleoperation
+
+  skills:
+    - group: Robot learning
+      items: [PyTorch, LeRobot, Isaac Lab, MuJoCo, Genesis, "RL (PPO, world models)", "Imitation learning (ACT, SmolVLA, X-VLA)"]
+    - group: Robotics
+      items: [ROS 2, MoveIt, Nav2, Kinova Gen3 / MOVO / JACO, Franka Panda, LEAP Hand, Docker, Linux]
+    - group: Hardware
+      items: [PCB design (Fusion 360, Altium), "ESP32 / STM32 / nRF", Zephyr RTOS, FreeRTOS, 3D printing, Sensor integration]
+    - group: Control & ML
+      items: [State-space control, PID, Extended Kalman Filter, OpenCV, MediaPipe, Evolutionary algorithms]
+    - group: Languages & tools
+      items: [Python, C / C++, MATLAB, LaTeX, Git]
+
+  languages:
+    - { name: French, level: native }
+    - { name: English, level: fluent }
+
+  links:
+    - { label: Email, url: "mailto:mathias.desrochers1@gmail.com", icon: mail }
+    - { label: GitHub, url: "https://github.com/MathiasDesrochers", icon: github }
+    - { label: LinkedIn, url: "https://www.linkedin.com/in/mathias-desrochers-255546255/", icon: linkedin }
+    - { label: Google Scholar, url: "https://scholar.google.ca/citations?user=OTuYx3gAAAAJ", icon: scholar } # his profile, made 2026-12-18
+    - { label: arXiv (DexSuite), url: "https://arxiv.org/abs/2610.37799", icon: arxiv }
+
+  now:
+    updated: 2026-12-08
+    items:
+      - "Starting my MSc research at McGill's Mobile Robotics Lab: a dexterous hand that learns to grasp **using touch**."
+      - "Wrapping up **Walking Leap** for COMP 765: a LEAP hand that walks on its fingertips, trained with PPO and world models."
+      - "Building **MISC Robotics** with my co-founders: low-cost teleoperation hardware for robot-learning labs."

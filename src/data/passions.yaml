@@ -1,0 +1,47 @@
+# Off-duty: what I do when I'm not building robots. `order` sets the card order.
+# icon: one emoji. blurb: optional, one line.
+sport:
+  title: Sports
+  icon: "🏃"
+  order: 1
+  blurb: I love pushing myself mentally, and optimizing for a long healthspan.
+  items:
+    - { name: Spartan obstacle races }
+    - { name: Volleyball, note: indoor and beach 2v2 }
+    - { name: Ultimate frisbee, note: recently started }
+    - { name: Lap swimming }
+    - { name: Scuba diving, note: PADI certified }
+    - { name: Hiking }
+    - { name: Downhill skiing }
+movies:
+  title: Movies
+  icon: "🎬"
+  order: 2
+  blurb: I love the deep analysis of the cinematic experience and the plot.
+  items:
+    - { name: Tron }
+    - { name: Star Trek }
+    - { name: Gattaca }
+    - { name: Christopher Nolan, note: "Interstellar, Inception, The Dark Knight" }
+    - { name: The Matrix }
+games:
+  title: Games
+  icon: "🎮"
+  order: 3
+  items:
+    - { name: No Man's Sky }
+    - { name: Subnautica }
+    - { name: Skyrim }
+    - { name: "ARK: Survival Evolved" }
+    - { name: Farming Simulator 22 }
+media:
+  title: Other media & free time
+  icon: "🎨"
+  order: 4
+  items:
+    - { name: Animation }
+    - { name: Comics }
+    - { name: Manhwa }
+    - { name: Manga }
+    - { name: Cooking }
+    - { name: Traveling }

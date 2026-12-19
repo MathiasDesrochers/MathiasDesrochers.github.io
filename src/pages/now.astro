@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProfile } from '../lib/data';
+import { inline, monthYear } from '../lib/util';
+const me = await getProfile();
+---
+<Base title="Now" description="What Mathias Desrochers is working on right now." solidNav>
+  <main class="page" id="main">
+    <div class="crumbs"><a href="/">home</a> / now</div>
+    <h1>What I'm doing <span class="grad-text">now</span></h1>
+    <p class="tagline">A snapshot of the current mission, in the spirit of <a href="https://nownownow.com/about" target="_blank" rel="noopener">now pages</a>. Updated {monthYear(me.now.updated)}.</p>
+    <ul class="now-list">
+      {me.now.items.map((it) => <li class="glass" set:html={inline(it)} />)}
+    </ul>
+    <p class="muted">Older news lives in the <a href="/#log">mission log</a>.</p>
+  </main>
+</Base>

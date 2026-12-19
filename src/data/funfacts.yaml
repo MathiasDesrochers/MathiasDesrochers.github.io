@@ -1,0 +1,19 @@
+# Fun facts for the "another one" button. Only true things. Inline Markdown works.
+english:
+  text: When I started at Concordia, it took me two weeks just to understand what the professors were saying. French is my first language.
+peter:
+  text: I built PETER, a sentry robot, in 24 hours at ConUHacks. It won Best Hardware.
+marshmallow:
+  text: I led a team of more than 12 that put an auto-aiming marshmallow cannon on an RC car. Yes, it used YOLO.
+tictactoe:
+  text: My capstone robot plays tic-tac-toe against you, and talks to you while it plays.
+scuba:
+  text: I'm a PADI-certified scuba diver.
+spartan:
+  text: I run Spartan obstacle races. Mud is a great debugger.
+cec-score:
+  text: At the Canadian Engineering Competition, our score was so high that, once scores were normalized, everyone else ended up near zero.
+walking:
+  text: I taught a robot hand to walk on its fingertips.
+cheap-robot:
+  text: "Mimic, our two-armed mobile robot, cost about $5.5K: less than 3% of the $200K+ lab robot it trained for."

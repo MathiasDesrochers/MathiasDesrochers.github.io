@@ -1,0 +1,78 @@
+---
+// Every page goes through this layout: <head>, top bar, footer, shared scripts.
+import '../styles/global.css';
+import { getEntry } from 'astro:content';
+import TopNav from '../components/TopNav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  solidNav?: boolean;
+  noindex?: boolean;
+}
+const me = (await getEntry('profile', 'me'))!.data;
+const {
+  title,
+  description = `${me.name}: ${me.headline}. ${me.role}.`,
+  image = me.photo,
+  solidNav = false,
+  noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · ${me.name}` : `${me.name} · Robotics & Physical AI`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: me.name,
+  url: Astro.site?.toString(),
+  image: ogImage,
+  jobTitle: 'MSc researcher in robotics and AI',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'McGill University' },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Concordia University' }],
+  knowsAbout: me.interests,
+  sameAs: me.links.filter((l) => l.url.startsWith('http')).map((l) => l.url),
+};
+---
+<!doctype html>
+<html lang="en" data-theme="dark" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#02111a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      // Apply the saved theme before the first paint (no flash).
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <TopNav solid={solidNav} />
+    <slot />
+    <Footer />
+    <script>
+      import { initUI } from '../scripts/ui';
+      import { initEasterEggs } from '../scripts/easter-eggs';
+      initUI();
+      initEasterEggs();
+    </script>
+  </body>
+</html>

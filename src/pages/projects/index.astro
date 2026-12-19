@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/data';
+import { CATEGORY_LABEL } from '../../lib/util';
+
+const projects = await getProjects();
+const counts = projects.reduce<Record<string, number>>((m, p) => ((m[p.data.category] = (m[p.data.category] ?? 0) + 1), m), {});
+const cats = Object.keys(CATEGORY_LABEL).filter((c) => counts[c]);
+---
+<Base title="Projects" description="Every robot, prototype and side quest by Mathias Desrochers: research, industry, startup, competitions and hackathons." solidNav>
+  <main class="page page-wide" id="main">
+    <div class="crumbs"><a href="/">home</a> / projects</div>
+    <h1>Projects <span class="grad-text">archive</span></h1>
+    <p class="tagline">Research, industry work, a startup, competitions, hackathons and side quests. {projects.length} projects so far, and counting.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">all<span class="c">{projects.length}</span></button>
+      {cats.map((c) => <button type="button" data-filter={c} aria-pressed="false">{CATEGORY_LABEL[c].toLowerCase()}<span class="c">{counts[c]}</span></button>)}
+    </div>
+    <div class="pgrid">
+      {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
+    </div>
+  </main>
+</Base>

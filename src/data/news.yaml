@@ -1,0 +1,42 @@
+# Mission log (news), newest first on the page whatever the order here.
+# Key = a short unique id. kind: research | award | career | project | life
+walking-leap:
+  date: 2026-12-03
+  kind: project
+  text: "**Walking Leap** goes live: with Brik Meza, we taught a LEAP hand to walk on its fingertips, with PPO and world models (COMP 765). [Project page](https://walking-leap.github.io)"
+dexsuite-arxiv:
+  date: 2026-10-27
+  kind: research
+  text: "**DexSuite** is on arXiv: an all-in-one simulation framework for dexterous manipulation across arms, hands and tasks. I built teleoperation for it. [arXiv](https://arxiv.org/abs/2610.37799)"
+mcgill-msc:
+  date: 2026-09-01
+  kind: career
+  text: "Started my **MSc in Robotics & AI at McGill**, in the Mobile Robotics Lab under Prof. David Meger."
+kinova-demo:
+  date: 2026-08-15
+  kind: career
+  text: "Wrapped my **physical AI internship at Kinova**: final demo to the CEO, two Gen3 arms picking cubes in an endless loop with a fine-tuned VLA."
+graduation:
+  date: 2026-05-15
+  kind: life
+  text: "Graduated in **Electrical Engineering from Concordia, with distinction**. Four years, a lot of robots."
+misc-innovation-fund:
+  date: 2026-05-25
+  kind: award
+  text: "**MISC Robotics**, the startup born from Mimic, wins **Best Pitch** and **Most Innovative** in the Gina Cody School Innovation Fund, Concordia's startup accelerator: $20K to grow the company."
+mimic-demo:
+  date: 2026-04-01
+  kind: project
+  text: "**Mimic** demo day: our two-armed robot plays tic-tac-toe against humans with X-VLA, live, in a room it had never seen. [Project page](https://the-mimic-robotics.github.io/)"
+conuhacks:
+  date: 2026-01-25
+  kind: award
+  text: "**Best Hardware (1st) at ConUHacks 2026** with PETER, a sentry robot built in 24 hours."
+mila-summer-school:
+  date: 2025-08-15
+  kind: research
+  text: "Mila Robotics Summer School: reinforcement learning in Isaac Lab on a Unitree quadruped."
+cec-2025:
+  date: 2025-03-01
+  kind: award
+  text: "**1st place in Canada**, Senior Design, at the Canadian Engineering Competition (team lead)."
